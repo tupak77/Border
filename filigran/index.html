@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Haitam El Harchal · Campaign Operations</title>
+<meta name="description" content="Haitam El Harchal, Campaign Operations. Application for the Campaign Operations Specialist role at Filigran." />
+<meta property="og:title" content="Haitam El Harchal · Campaign Operations" />
+<meta property="og:description" content="HubSpot campaign execution, tracking, QA and automation. Application for Filigran." />
+<meta property="og:image" content="./haitam.png" />
+<meta name="theme-color" content="#0B0D12" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D12'/%3E%3Cpath d='M16 22h32M16 32h22M16 42h12' stroke='%235CE1E6' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='42' r='5' fill='%23FFB547'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #0b0d12;
+  --bg-2: #10131a;
+  --panel: #151922;
+  --panel-2: #1b2030;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --text: #e8ecf3;
+  --text-2: #b3bccb;
+  --muted: #7c8698;
+  --cyan: #5ce1e6;
+  --amber: #ffb547;
+  --green: #5be49b;
+  --red: #ff6b6b;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--cyan); color: var(--bg); }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.mono { font-family: var(--mono); }
+
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); opacity: .6; }
+main, header, footer { position: relative; z-index: 1; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 30; background: rgba(11, 13, 18, .8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 15px/1 var(--sans); }
+.logo i { font: 500 12px/1 var(--mono); color: var(--bg); background: var(--cyan); padding: 6px 7px; border-radius: 6px; font-style: normal; }
+.nav-links { display: flex; gap: 26px; font-size: 14px; }
+.nav-links a { text-decoration: none; color: var(--muted); }
+.nav-links a:hover { color: var(--text); }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 10px; font: 600 15px/1 var(--sans); text-decoration: none; border: 1px solid transparent; transition: transform .25s var(--ease), background .25s, border-color .25s, color .25s; cursor: pointer; }
+.btn:hover { transform: translateY(-2px); }
+.btn-cyan { background: var(--cyan); color: var(--bg); }
+.btn-cyan:hover { background: #7ff0f3; }
+.btn-line { border-color: var(--line-2); color: var(--text); background: rgba(255,255,255,.02); }
+.btn-line:hover { border-color: var(--text-2); }
+.btn-sm { padding: 9px 14px; font-size: 14px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* hero */
+.hero { padding: clamp(64px, 9vw, 112px) 0 clamp(72px, 9vw, 112px); }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.tag { display: inline-flex; align-items: center; gap: 10px; font: 500 12.5px/1 var(--mono); color: var(--text-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 13px; background: var(--bg-2); }
+.tag b { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(91,228,155,.18); }
+.hero h1 { margin-top: 24px; font: 700 clamp(38px, 5.4vw, 66px)/1.04 var(--sans); letter-spacing: -0.03em; }
+.hero h1 .c { color: var(--cyan); }
+.lead { margin-top: 20px; max-width: 52ch; font-size: clamp(16.5px, 1.4vw, 18px); color: var(--text-2); }
+.ctas { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+.whoami { margin-top: 32px; display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.whoami img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line-2); }
+.whoami strong { display: block; color: var(--text); font-weight: 600; }
+
+/* console */
+.console { background: var(--panel); border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+.console-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--panel-2); font: 500 12px/1 var(--mono); color: var(--muted); }
+.console-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2c3344; }
+.console-bar span { margin-left: 8px; }
+.console-bar em { margin-left: auto; font-style: normal; color: var(--green); }
+.ctable { width: 100%; border-collapse: collapse; font: 400 13px/1.3 var(--mono); }
+.ctable th { text-align: left; font-weight: 500; color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.ctable td { padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--text-2); white-space: nowrap; }
+.ctable td:first-child { color: var(--text); }
+.ctable tr:last-child td { border-bottom: 0; }
+.st { display: inline-flex; align-items: center; gap: 7px; padding: 4px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 500; transition: background .4s, color .4s; }
+.st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.st-brief { background: rgba(255,255,255,.06); color: var(--text-2); }
+.st-build { background: rgba(92,225,230,.12); color: var(--cyan); }
+.st-qa { background: rgba(255,181,71,.13); color: var(--amber); }
+.st-live { background: rgba(91,228,155,.13); color: var(--green); }
+.st-measured { background: rgba(160,140,255,.15); color: #b5a6ff; }
+.console-foot { display: flex; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--line); font: 400 12px/1 var(--mono); color: var(--muted); background: var(--bg-2); }
+.console-foot b { color: var(--text); font-weight: 500; }
+.tscroll { overflow-x: auto; }
+
+/* sections */
+section.block { padding: clamp(80px, 10vw, 124px) 0; border-top: 1px solid var(--line); }
+.alt { background: var(--bg-2); }
+.kicker { font: 500 12.5px/1 var(--mono); color: var(--cyan); letter-spacing: .04em; }
+.kicker::before { content: "// "; color: var(--muted); }
+.h2 { margin-top: 14px; font: 700 clamp(30px, 4vw, 48px)/1.08 var(--sans); letter-spacing: -0.025em; max-width: 22ch; }
+.intro { margin-top: 14px; max-width: 62ch; color: var(--text-2); font-size: 17px; }
+[data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease) var(--d, 0s), transform .7s var(--ease) var(--d, 0s); }
+[data-reveal].in { opacity: 1; transform: none; }
+
+/* fit */
+.fit { margin-top: 44px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.fit li { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.fit .req { display: flex; justify-content: space-between; gap: 12px; font: 500 12px/1.4 var(--mono); color: var(--muted); }
+.fit .req span:last-child { color: var(--green); white-space: nowrap; }
+.fit h3 { margin-top: 10px; font: 600 18px/1.3 var(--sans); }
+.fit p { margin-top: 8px; color: var(--text-2); font-size: 15px; }
+
+/* pipeline */
+.pipe { margin-top: 48px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.pstep { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; }
+.pstep:not(:last-child)::after { content: ""; position: absolute; right: -10px; top: 32px; width: 10px; border-top: 1px dashed var(--line-2); }
+.pstep .n { font: 500 11.5px/1 var(--mono); color: var(--cyan); }
+.pstep h3 { margin-top: 10px; font: 600 16px/1.25 var(--sans); }
+.pstep p { margin-top: 8px; font-size: 13.5px; color: var(--text-2); line-height: 1.5; }
+.pstep .out { margin-top: 10px; font: 400 11.5px/1.4 var(--mono); color: var(--muted); }
+
+/* utm */
+.utm-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: start; }
+.rules { margin-top: 24px; display: grid; gap: 10px; }
+.rules li { position: relative; padding-left: 22px; color: var(--text-2); font-size: 15px; }
+.rules li::before { content: "→"; position: absolute; left: 0; color: var(--cyan); font-family: var(--mono); }
+.utm { background: var(--panel); border: 1px solid var(--line-2); border-radius: 16px; padding: 22px; }
+.utm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.utm label { display: grid; gap: 6px; font: 500 11.5px/1 var(--mono); color: var(--muted); letter-spacing: .04em; }
+.utm select, .utm input { width: 100%; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--text); border-radius: 8px; padding: 10px 11px; font: 400 14px/1.2 var(--mono); }
+.utm select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 28px; }
+.utm .full { grid-column: span 2; }
+.out-box { margin-top: 18px; background: #07090d; border: 1px solid var(--line); border-radius: 10px; padding: 14px; font: 400 13px/1.6 var(--mono); color: var(--text-2); word-break: break-all; }
+.out-box .k { color: var(--muted); }
+.out-box .v { color: var(--cyan); }
+.out-box .cn { color: var(--amber); }
+.utm-foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.checks span { font: 500 11.5px/1 var(--mono); padding: 6px 8px; border-radius: 6px; background: rgba(91,228,155,.12); color: var(--green); }
+.checks span.bad { background: rgba(255,107,107,.12); color: var(--red); }
+#copyBtn { font: 500 13px/1 var(--mono); padding: 9px 12px; border-radius: 8px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line-2); cursor: pointer; }
+#copyBtn:hover { border-color: var(--cyan); }
+
+/* agent */
+.agent { margin-top: 48px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
+.log { background: #07090d; border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; }
+.log-body { padding: 18px; font: 400 13px/1.85 var(--mono); color: var(--text-2); min-height: 340px; }
+.log-body p { opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .4s; white-space: pre-wrap; }
+.log-body p.on { opacity: 1; transform: none; }
+.log-body .t { color: var(--muted); }
+.log-body .ok { color: var(--green); }
+.log-body .warn { color: var(--amber); }
+.log-body .hu { color: var(--cyan); }
+.principles { display: grid; gap: 12px; }
+.principles li { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.principles h3 { font: 600 16px/1.3 var(--sans); }
+.principles p { margin-top: 6px; font-size: 14.5px; color: var(--text-2); }
+.principles h3 span { font: 500 12px/1 var(--mono); color: var(--cyan); margin-right: 8px; }
+
+/* event playbook */
+.play { margin-top: 44px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; counter-reset: s; }
+.play li { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.play .d { font: 500 12px/1 var(--mono); color: var(--amber); }
+.play h3 { margin-top: 10px; font: 600 16px/1.3 var(--sans); }
+.play p { margin-top: 8px; font-size: 14px; color: var(--text-2); }
+
+/* experience */
+.xp { margin-top: 44px; display: grid; gap: 12px; }
+.job { display: grid; grid-template-columns: 210px 1fr; gap: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+.job .when { font: 500 12.5px/1.4 var(--mono); color: var(--muted); }
+.job .co { margin-top: 6px; font: 600 19px/1.2 var(--sans); }
+.job h3 { font: 600 17px/1.3 var(--sans); }
+.job ul { margin-top: 12px; display: grid; gap: 7px; }
+.job li { position: relative; padding-left: 18px; color: var(--text-2); font-size: 15px; }
+.job li::before { content: "–"; position: absolute; left: 0; color: var(--cyan); }
+.side { margin-top: 12px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+.side > div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+.side h3 { font: 600 18px/1.2 var(--sans); }
+.chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { font: 500 13px/1 var(--mono); padding: 8px 11px; border-radius: 8px; border: 1px solid var(--line-2); color: var(--text-2); }
+.chips li.hl { border-color: rgba(92,225,230,.5); color: var(--cyan); background: rgba(92,225,230,.06); }
+.certs { margin-top: 16px; display: grid; gap: 10px; font-size: 15px; color: var(--text-2); }
+.certs li { padding-bottom: 10px; border-bottom: 1px dashed var(--line-2); }
+.certs li:last-child { border: 0; padding: 0; }
+
+/* contact */
+.contact { padding: clamp(90px, 12vw, 140px) 0; border-top: 1px solid var(--line); text-align: center; }
+.contact .h2 { margin-inline: auto; }
+.contact .intro { margin-inline: auto; }
+.contact .ctas { justify-content: center; }
+.contact .mail { margin-top: 18px; font: 400 14px/1 var(--mono); color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 13px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+@media (max-width: 1040px) {
+  .hero .wrap, .utm-wrap, .agent { grid-template-columns: 1fr; }
+  .pipe { grid-template-columns: repeat(4, 1fr); }
+  .pstep::after { display: none; }
+  .play { grid-template-columns: repeat(3, 1fr); }
+  .side { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px); }
+  .nav-links { display: none; }
+  .fit, .pipe, .play { grid-template-columns: 1fr; }
+  .utm-grid { grid-template-columns: 1fr; }
+  .utm .full { grid-column: auto; }
+  .job { grid-template-columns: 1fr; gap: 10px; padding: 22px; }
+  .ctable .hide-sm, .ctable th:nth-child(3), .ctable td:nth-child(3) { display: none; }
+  .ctable td, .ctable th { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal], .log-body p { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>HEH</i>Haitam El Harchal</a>
+    <nav class="nav-links">
+      <a href="#fit">The fit</a>
+      <a href="#process">Process</a>
+      <a href="#tracking">Tracking</a>
+      <a href="#agent">AI agent</a>
+      <a href="#experience">Experience</a>
+    </nav>
+    <a class="btn btn-cyan btn-sm" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><b></b>Application · Campaign Operations Specialist · Filigran</span>
+      <h1>Briefs in. <span class="c">Clean, measurable launches</span> out.</h1>
+      <p class="lead">I build and launch campaigns in HubSpot: emails, landing pages, forms, workflows and sequences, with tracking, consent and QA done properly. I like turning repeat requests into templates and automations, so marketers can focus on strategy.</p>
+      <div class="ctas">
+        <a class="btn btn-cyan" href="#contact">Get in touch →</a>
+        <a class="btn btn-line" href="./CV_Haitam_El_Harchal.pdf" download>Download CV</a>
+      </div>
+      <div class="whoami">
+        <img src="./haitam.png" alt="Haitam El Harchal" width="44" height="44" />
+        <p><strong>Haitam El Harchal</strong>Marketing &amp; CRM operations · Spain · Remote</p>
+      </div>
+    </div>
+
+    <div class="console" aria-label="Example campaign operations board">
+      <div class="console-bar"><i></i><i></i><i></i><span>campaign-ops / this-week</span><em>● synced</em></div>
+      <div class="tscroll">
+        <table class="ctable">
+          <thead><tr><th>Campaign</th><th class="hide-sm">Region</th><th>Owner</th><th>Status</th></tr></thead>
+          <tbody id="board">
+            <tr><td>webinar_threat-intel_q1</td><td class="hide-sm">EMEA</td><td>Field</td><td><span class="st st-live">Live</span></td></tr>
+            <tr><td>event_followup_infosec</td><td class="hide-sm">EMEA</td><td>Events</td><td><span class="st st-qa">QA</span></td></tr>
+            <tr><td>nurture_ctem_trial</td><td class="hide-sm">NA</td><td>Lifecycle</td><td><span class="st st-build">Build</span></td></tr>
+            <tr><td>launch_release_notes</td><td class="hide-sm">Global</td><td>Product</td><td><span class="st st-brief">Brief</span></td></tr>
+            <tr><td>community_newsletter_m3</td><td class="hide-sm">APJ</td><td>Comms</td><td><span class="st st-measured">Measured</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="console-foot"><span>Illustrative board</span><span>on time: <b>5/5</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="fit">
+  <div class="wrap">
+    <p class="kicker" data-reveal>the fit</p>
+    <h2 class="h2" data-reveal>Your requirements, mapped to my work.</h2>
+    <ul class="fit">
+      <li data-reveal><p class="req"><span>HubSpot Marketing Hub, hands-on</span><span>✓ match</span></p><h3>Lists, emails, forms, workflows, sequences</h3><p>I build campaigns end to end in HubSpot: segmentation, emails, landing pages, forms, workflows and sequences, and I work with the CRM data model and campaign influence. HubSpot Academy certified.</p></li>
+      <li data-reveal style="--d:.06s"><p class="req"><span>Builder's mindset</span><span>✓ match</span></p><h3>I automate my own work</h3><p>HubSpot workflows, Zapier, n8n, Make and AI agents to cut repetitive tasks, always with logs and checks so the automation can be trusted.</p></li>
+      <li data-reveal><p class="req"><span>AI tools</span><span>✓ match</span></p><h3>LLMs and copilots in daily work</h3><p>I use AI for briefs, copy variants, QA checks and documentation, and I've built AI steps into my own workflows. See how I'd approach the Campaign Ops agent <a href="#agent">below</a>.</p></li>
+      <li data-reveal style="--d:.06s"><p class="req"><span>Campaign tracking</span><span>✓ match</span></p><h3>UTMs, sources, campaign reporting</h3><p>Naming conventions, tracking URLs and campaign records set up before launch, so every campaign can be measured against its objective.</p></li>
+      <li data-reveal><p class="req"><span>Attention to detail</span><span>✓ match</span></p><h3>QA before I ship</h3><p>Years of high-volume sends where a mistake reaches thousands of people. I check rendering, audiences, routing and data before anything goes live.</p></li>
+      <li data-reveal style="--d:.06s"><p class="req"><span>GDPR &amp; consent</span><span>✓ match</span></p><h3>Governance built into the audience</h3><p>Communication across many European markets: consent, subscription types, opt-outs and suppression lists applied by default, not as an afterthought.</p></li>
+      <li data-reveal><p class="req"><span>Process mindset · Notion</span><span>✓ match</span></p><h3>Repeatable where it pays off</h3><p>Intake forms, templates, playbooks and documentation in Notion for what repeats. One-offs stay one-offs.</p></li>
+      <li data-reveal style="--d:.06s"><p class="req"><span>Async, across time zones</span><span>✓ match</span></p><h3>Based in Spain, remote</h3><p>Used to coordinating stakeholders across Europe and other time zones, with clear written updates and SLAs.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block alt" id="process">
+  <div class="wrap">
+    <p class="kicker" data-reveal>process</p>
+    <h2 class="h2" data-reveal>How a campaign moves from brief to handover.</h2>
+    <p class="intro" data-reveal>One clear view of what launches when, and one standard way to get there, for every team and region.</p>
+    <ol class="pipe">
+      <li class="pstep" data-reveal><p class="n">01</p><h3>Intake</h3><p>Brief through one form, with objective, audience, assets and date.</p><p class="out">→ ticket + SLA</p></li>
+      <li class="pstep" data-reveal style="--d:.04s"><p class="n">02</p><h3>Plan</h3><p>Assets, owners and timeline agreed. Added to the calendar.</p><p class="out">→ launch date</p></li>
+      <li class="pstep" data-reveal style="--d:.08s"><p class="n">03</p><h3>Audience</h3><p>Segments built within targeting and consent rules.</p><p class="out">→ list + count</p></li>
+      <li class="pstep" data-reveal style="--d:.12s"><p class="n">04</p><h3>Build</h3><p>Emails, landing pages, forms, workflows, from templates.</p><p class="out">→ HubSpot assets</p></li>
+      <li class="pstep" data-reveal style="--d:.16s"><p class="n">05</p><h3>Track</h3><p>UTMs, campaign record and source data set up.</p><p class="out">→ measurable</p></li>
+      <li class="pstep" data-reveal style="--d:.2s"><p class="n">06</p><h3>QA &amp; launch</h3><p>Rendering, links, routing, test sends, sign-off.</p><p class="out">→ live</p></li>
+      <li class="pstep" data-reveal style="--d:.24s"><p class="n">07</p><h3>Review</h3><p>Did it meet the objective? Leads handed to BDRs.</p><p class="out">→ learnings</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="tracking">
+  <div class="wrap utm-wrap">
+    <div>
+      <p class="kicker" data-reveal>tracking</p>
+      <h2 class="h2" data-reveal>One naming convention. Every campaign measurable.</h2>
+      <p class="intro" data-reveal>Inconsistent UTMs break reporting quietly. This is the kind of small tool I'd build so every team tags links the same way. Try it.</p>
+      <ul class="rules" data-reveal>
+        <li>Lowercase, no spaces, fixed values for source and medium.</li>
+        <li>Campaign name follows type_topic_region_date.</li>
+        <li>Same name in the UTM and the HubSpot campaign record.</li>
+      </ul>
+    </div>
+    <div class="utm" data-reveal>
+      <div class="utm-grid">
+        <label>TYPE<select id="u-type"><option>webinar</option><option>event</option><option>nurture</option><option>launch</option><option>newsletter</option></select></label>
+        <label>REGION<select id="u-region"><option>emea</option><option>na</option><option>apj</option><option>global</option></select></label>
+        <label class="full">TOPIC<input id="u-topic" value="Threat Intel 101" /></label>
+        <label>SOURCE<select id="u-source"><option>hubspot</option><option>linkedin</option><option>partner</option><option>google</option></select></label>
+        <label>MEDIUM<select id="u-medium"><option>email</option><option>paid-social</option><option>organic-social</option><option>referral</option><option>cpc</option></select></label>
+        <label class="full">LANDING PAGE<input id="u-url" value="https://example.com/webinar" /></label>
+      </div>
+      <div class="out-box" id="u-out" aria-live="polite"></div>
+      <div class="utm-foot">
+        <div class="checks" id="u-checks"></div>
+        <button id="copyBtn" type="button">Copy URL</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="agent">
+  <div class="wrap">
+    <p class="kicker" data-reveal>campaign ops agent</p>
+    <h2 class="h2" data-reveal>AI that helps, and that you can check.</h2>
+    <p class="intro" data-reveal>A sketch of how I'd approach the first version of the Campaign Ops agent. It drafts and checks, a person approves, and every step is logged.</p>
+    <div class="agent">
+      <div class="log" data-reveal>
+        <div class="console-bar"><i></i><i></i><i></i><span>agent.log</span><em id="logState">● running</em></div>
+        <div class="log-body" id="log">
+          <p><span class="t">09:02</span> brief received: <span class="hu">webinar_threat-intel_emea</span></p>
+          <p><span class="t">09:02</span> parsed objective, audience, date, owner</p>
+          <p><span class="t">09:03</span> <span class="ok">✓</span> audience: 18,240 contacts (consent: marketing)</p>
+          <p><span class="t">09:03</span> <span class="warn">!</span> 312 contacts without consent → excluded</p>
+          <p><span class="t">09:04</span> drafted: email ×2, landing page, form, workflow</p>
+          <p><span class="t">09:04</span> <span class="ok">✓</span> UTMs match naming convention</p>
+          <p><span class="t">09:05</span> <span class="ok">✓</span> links, footer, unsubscribe present</p>
+          <p><span class="t">09:05</span> <span class="hu">→ waiting for human approval</span></p>
+          <p><span class="t">09:41</span> approved by marketing ops</p>
+          <p><span class="t">09:41</span> <span class="ok">✓</span> scheduled · decision log saved</p>
+        </div>
+      </div>
+      <ul class="principles">
+        <li data-reveal><h3><span>01</span>Drafts, doesn't decide</h3><p>The agent prepares assets and checks. A person approves every launch.</p></li>
+        <li data-reveal style="--d:.06s"><h3><span>02</span>Rules as code</h3><p>Consent, naming and QA rules are explicit checks, so results are the same every time.</p></li>
+        <li data-reveal style="--d:.12s"><h3><span>03</span>Everything logged</h3><p>Each step, input and output is recorded, so anyone can see why something happened.</p></li>
+        <li data-reveal style="--d:.18s"><h3><span>04</span>Start small</h3><p>Automate the most repeated request first, measure the time saved, then expand.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="events">
+  <div class="wrap">
+    <p class="kicker" data-reveal>event follow-up</p>
+    <h2 class="h2" data-reveal>From badge scan to BDR in 48 hours.</h2>
+    <ol class="play">
+      <li data-reveal><p class="d">Day 0</p><h3>Import</h3><p>Lead list imported with event source and campaign record.</p></li>
+      <li data-reveal style="--d:.05s"><p class="d">Day 0</p><h3>Clean</h3><p>Dedupe, normalise fields, match to existing contacts and companies.</p></li>
+      <li data-reveal style="--d:.1s"><p class="d">Day 1</p><h3>Consent</h3><p>Check what each contact agreed to before anything is sent.</p></li>
+      <li data-reveal style="--d:.15s"><p class="d">Day 1</p><h3>Follow-up</h3><p>Personalised email by interest or session attended.</p></li>
+      <li data-reveal style="--d:.2s"><p class="d">Day 2</p><h3>Handover</h3><p>Priority leads routed to BDRs with context and a clear SLA.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block alt" id="experience">
+  <div class="wrap">
+    <p class="kicker" data-reveal>experience</p>
+    <h2 class="h2" data-reveal>Where I've done this.</h2>
+    <div class="xp">
+      <article class="job" data-reveal>
+        <div><p class="when">Aug 2022 – Present</p><p class="co">Entain</p></div>
+        <div>
+          <h3>CRM &amp; Lifecycle Marketing Manager</h3>
+          <ul>
+            <li>Own campaign execution across email, push, in-app and SMS for European markets, from setup to QA and reporting.</li>
+            <li>Built automated workflows based on behaviour and segmentation.</li>
+            <li>Built and scaled an A/B testing framework on copy, cadence, offers and channels.</li>
+            <li>Work with Analytics, Product and Tech on data integrations and deliverability.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job" data-reveal>
+        <div><p class="when">Oct 2021 – Aug 2022</p><p class="co">Entain</p></div>
+        <div>
+          <h3>CRM Ops Lead Europe</h3>
+          <ul>
+            <li>Ran CRM operations across several European brands, above SLA targets.</li>
+            <li>Coordinated stakeholders across time zones during high-volume periods.</li>
+            <li>Turned objectives into efficient, repeatable processes.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job" data-reveal>
+        <div><p class="when">Sep 2019 – Oct 2021</p><p class="co">TOC-TOC Mobile App</p></div>
+        <div>
+          <h3>Marketing &amp; CRM Manager</h3>
+          <ul>
+            <li>Led marketing, CRM and growth for a mobile app.</li>
+            <li>Defined the event tracking taxonomy with Product and Analytics.</li>
+            <li>Automated email, push and in-app journeys and tested them continuously.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="side">
+      <div data-reveal>
+        <h3>Toolkit</h3>
+        <ul class="chips">
+          <li class="hl">HubSpot Marketing Hub</li><li class="hl">Zapier</li><li class="hl">n8n</li><li class="hl">Make</li><li class="hl">Notion</li><li class="hl">LLMs &amp; AI agents</li>
+          <li>Braze</li><li>Customer.io</li><li>Optimove</li><li>Mailchimp</li><li>HTML / CSS</li><li>UTMs &amp; reporting</li><li>GDPR &amp; consent</li>
+        </ul>
+      </div>
+      <div data-reveal style="--d:.06s">
+        <h3>Certifications</h3>
+        <ul class="certs">
+          <li>Implementation of Sales with CRM · HubSpot Academy, 2025</li>
+          <li>Marketing &amp; Lifecycle · MiniMBA, 2025</li>
+          <li>Triggers &amp; Workflows · Optimove, 2025</li>
+          <li>Lifecycles &amp; Segmentation · Optimove, 2024</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="kicker" data-reveal>contact</p>
+    <h2 class="h2" data-reveal>Ready to ship the first campaign.</h2>
+    <p class="intro" data-reveal>Based in Spain, working remotely and async across time zones.</p>
+    <div class="ctas" data-reveal>
+      <a class="btn btn-cyan" href="mailto:htmelh@gmail.com?subject=Campaign%20Operations%20Specialist%20%C2%B7%20Haitam%20El%20Harchal">Email me →</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/haitam-el-harchal-902338211/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="btn btn-line" href="./CV_Haitam_El_Harchal.pdf" download>Download CV</a>
+    </div>
+    <p class="mail">htmelh@gmail.com</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Haitam El Harchal · Campaign Operations</span>
+    <span>Personal application page. Not affiliated with Filigran.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // UTM builder
+  var $ = function (id) { return document.getElementById(id); };
+  var slug = function (s) { return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var current = '';
+  function build() {
+    var d = new Date();
+    var ym = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0');
+    var topic = slug($('u-topic').value) || 'topic';
+    var camp = [$('u-type').value, topic, $('u-region').value, ym].join('_');
+    var base = $('u-url').value.trim();
+    var validUrl = /^https?:\/\/[^\s]+\.[^\s]+/.test(base);
+    var sep = base.indexOf('?') > -1 ? '&' : '?';
+    var q = 'utm_source=' + $('u-source').value + '&utm_medium=' + $('u-medium').value + '&utm_campaign=' + camp;
+    current = base + sep + q;
+    $('u-out').innerHTML = esc(base) + '<span class="k">' + sep + 'utm_source=</span><span class="v">' + $('u-source').value + '</span><span class="k">&amp;utm_medium=</span><span class="v">' + $('u-medium').value + '</span><span class="k">&amp;utm_campaign=</span><span class="cn">' + camp + '</span>';
+    var checks = [
+      [validUrl, validUrl ? 'url ok' : 'invalid url'],
+      [true, 'lowercase'],
+      [topic.length <= 30, topic.length <= 30 ? 'name length ok' : 'topic too long'],
+      [true, 'matches convention']
+    ];
+    $('u-checks').innerHTML = checks.map(function (c) { return '<span class="' + (c[0] ? '' : 'bad') + '">' + (c[0] ? '✓ ' : '✕ ') + c[1] + '</span>'; }).join('');
+  }
+  ['u-type', 'u-region', 'u-topic', 'u-source', 'u-medium', 'u-url'].forEach(function (id) { $(id).addEventListener('input', build); $(id).addEventListener('change', build); });
+  build();
+  $('copyBtn').addEventListener('click', function () {
+    var b = this;
+    var done = function (ok) { b.textContent = ok ? 'Copied ✓' : 'Select & copy'; setTimeout(function () { b.textContent = 'Copy URL'; }, 1600); };
+    try { navigator.clipboard.writeText(current).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+  });
+
+  // Status board cycles
+  var order = ['brief', 'build', 'qa', 'live', 'measured'];
+  var label = { brief: 'Brief', build: 'Build', qa: 'QA', live: 'Live', measured: 'Measured' };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    setInterval(function () {
+      var rows = document.querySelectorAll('#board .st');
+      var el = rows[Math.floor(Math.random() * rows.length)];
+      var cur = order.filter(function (s) { return el.classList.contains('st-' + s); })[0];
+      var next = order[(order.indexOf(cur) + 1) % order.length];
+      el.classList.remove('st-' + cur); el.classList.add('st-' + next); el.textContent = label[next];
+    }, 2200);
+  }
+
+  // Agent log plays when visible
+  var lines = document.querySelectorAll('#log p');
+  var played = false;
+  function play() {
+    if (played) return; played = true;
+    if (reduce) { lines.forEach(function (l) { l.classList.add('on'); }); $('logState').textContent = '● done'; return; }
+    lines.forEach(function (l, i) { setTimeout(function () { l.classList.add('on'); if (i === lines.length - 1) $('logState').textContent = '● done'; }, 350 * i); });
+  }
+
+  // Reveal
+  var els = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); play(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.querySelector && e.target.querySelector('#log')) play(); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
